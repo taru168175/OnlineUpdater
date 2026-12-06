@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Access Key</title>
+    <style>
+        body {
+            background-color: #0d1117;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+        }
+        h2 { margin-top: 0; color: #58a6ff; }
+        .key-box {
+            background-color: #010409;
+            border: 1px dashed #58a6ff;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 18px;
+            margin: 20px 0;
+            word-break: break-all;
+            color: #3fb950;
+        }
+        button {
+            background-color: #238636;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+        }
+        button:hover { background-color: #2ea043; }
+        #msg { margin-top: 10px; font-size: 14px; color: #8b949e; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Your User Key</h2>
+    <div class="key-box" id="keyDisplay">No Key Found</div>
+    <button onclick="copyKey()">Copy Key</button>
+    <div id="msg">Click the button to copy your key</div>
+</div>
+
+<script>
+    // URL থেকে ?key= এর পরের অংশটুকু নেওয়া হচ্ছে
+    const urlParams = new URLSearchParams(window.location.search);
+    const userKey = urlParams.get('key');
+    const display = document.getElementById('keyDisplay');
+
+    if (userKey) {
+        display.innerText = userKey;
+    } else {
+        display.innerText = "Invalid or Missing Key!";
+        display.style.color = "#f85149";
+    }
+
+    function copyKey() {
+        if (!userKey) return;
+        navigator.clipboard.writeText(userKey);
+        document.getElementById('msg').innerText = "✅ Key Copied to Clipboard!";
+        document.getElementById('msg').style.color = "#3fb950";
+    }
+</script>
+
+</body>
+</html>
