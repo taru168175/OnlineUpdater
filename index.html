@@ -70,15 +70,22 @@
     if (userKey) {
         display.innerText = userKey;
     } else {
-        display.innerText = "Key not found!";
+        display.innerText = "Invalid or Missing Key!";
         display.style.color = "#f85149";
     }
-
+    
     function copyKey() {
         if (!userKey) return;
         navigator.clipboard.writeText(userKey);
         document.getElementById('msg').innerText = "✅ Key Copied to Clipboard!";
         document.getElementById('msg').style.color = "#3fb950";
+
+        // ১ সেকেন্ড পর অ্যাপের MainActivity-তে ব্যাক করবে (যাতে ইউজার "Copied" লেখাটি দেখতে পায়)
+        setTimeout(function() {
+            if (window.AndroidBridge && window.AndroidBridge.goToMainActivity) {
+                window.AndroidBridge.goToMainActivity(userKey); // সাথে key-ও পাঠিয়ে দেওয়া হলো
+            }
+        }, 1000);
     }
 </script>
 
