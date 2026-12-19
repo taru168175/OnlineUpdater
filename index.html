@@ -62,7 +62,9 @@
 </div>
 
 <script>
-    // URL থেকে ?key= এর পরের অংশটুকু নেওয়া হচ্ছে 
+    // এই পেজটা এখন শুধু পুরোনো লিংকের জন্য: /?key=PC-XXXX
+    // নতুন লিংকগুলো /k?t=<ticket> — সেটা worker.js নিজেই সার্ভ করে (key URL-এ থাকে না)।
+    // তাই এখানে আর কোনো রিডাইরেক্ট নেই — নাহলে নিজের উপরেই লুপ খেয়ে পেজ আটকে যেত।
     const urlParams = new URLSearchParams(window.location.search);
     const userKey = urlParams.get('key');
     const display = document.getElementById('keyDisplay');
