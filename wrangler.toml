@@ -1,0 +1,16 @@
+# =========================================================================
+#  onlineupdater — key page + /k proxy
+# -------------------------------------------------------------------------
+#  deploy:  cd onlineupdater && wrangler deploy
+# =========================================================================
+
+name = "onlineupdater"
+main = "worker.js"
+compatibility_date = "2026-12-05"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+# সব request আগে worker-এ যাবে ( /k / /key/view / /?t= proxy করে,
+# বাকিটা env.ASSETS থেকে index.html serve করে )
+run_worker_first = ["/*"]
